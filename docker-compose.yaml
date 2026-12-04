@@ -1,0 +1,18 @@
+services:
+  attacker:            # scapy + iptables
+    build: ./attacker
+    cap_add: [NET_ADMIN, NET_RAW]
+    sysctls:
+      net.ipv4.ip_forward: "1"
+    networks: [lab]
+  victim:              # dig + curl loop to generate traffic
+    build: ./victim
+    dns: []            # TODO: fix DNS server IP, So DNS goes through it and not through 127.0.0.11
+    networks: [lab]
+  server:              # http-page + dnsmasq (resolver)
+    build: ./server
+    networks: [lab]
+
+networks:
+  lab:
+    driver: bridge     # TODO: set up network and static IP so that victim knows resolver address
