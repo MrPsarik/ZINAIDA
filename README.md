@@ -11,6 +11,11 @@
 - SSL strip — Denis
 - Integration + lab setup — Ivan
 
+## Components
+
+### ARP poisoning
+Places the attacker between victim and server by poisoning both ARP caches. Restores the real entries on exit.
+
 ## Setup
 ```bash
 git clone git@github.com:MrPsarik/ZINAIDA.git
