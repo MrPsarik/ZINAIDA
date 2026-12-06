@@ -16,6 +16,9 @@
 ### ARP poisoning
 Places the attacker between victim and server by poisoning both ARP caches. Restores the real entries on exit.
 
+### Lab setup
+Attacker, victim and server containers on a single bridge network. Victim generates DNS and HTTP traffic for the attacks.
+
 ## Setup
 ```bash
 git clone git@github.com:MrPsarik/ZINAIDA.git
