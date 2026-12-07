@@ -14,8 +14,7 @@ HTTPS_RE = re.compile(rb"https://")
 
 
 def strip_https(body):
-    # TODO: replace https:// with http:// in body
-    pass
+    return HTTPS_RE.sub(b"http://", body)
 
 
 def fetch_upstream(host, path, method, headers, body=None):
